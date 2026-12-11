@@ -47,11 +47,5 @@ Change these passwords in `config.py` (`DEFAULT_USERS`) before any real use. Pas
 The video overlay shows `yaw / pitch / eyes` deviations. Look at the screen normally, then look away, and adjust
 `YAW_LIMIT`, `PITCH_LIMIT`, `GAZE_LIMIT` in config.py. Press **Recalibrate** if you moved your seat.
 
-## Show your mentor the real data
-```powershell
-docker exec -it examguard-mysql mysql -uroot -pexamguard123 examguard -e "SELECT event_type,status,duration_seconds,occurrences,evidence_status,kafka_partition,kafka_offset FROM events;"
-```
-Kafka messages: `docker exec -it examguard-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic examguard.events --from-beginning`
-
 ## Limits
 Flags are for human review, not proof of misconduct. Look-away thresholds need tuning per webcam and room. Run only with informed consent.

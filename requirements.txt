@@ -1,0 +1,8 @@
+Flask==3.1.0
+opencv-python==4.10.0.84
+mediapipe==0.10.21
+ultralytics==8.3.40
+numpy<2
+mysql-connector-python==9.1.0
+kafka-python==2.0.2
+pytest

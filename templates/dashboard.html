@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamGuard | Proctor Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+
+<header>
+  <div><h1>ExamGuard</h1><small>Live Examination Integrity Monitoring</small></div>
+  <div class="chips">
+    <span class="chip" id="chipMon">STOPPED</span>
+    <span class="chip" id="chipDb">MySQL</span>
+    <span class="chip" id="chipKafka">Kafka</span>
+    <select id="session" title="Session"></select>
+    <span class="chip ok">{{ user }} ({{ role }})</span>
+    <a href="/logout">Logout</a>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" data-view="live">Live</button>
+  <button class="tab" data-view="history">Event history</button>
+  <button class="tab" data-view="evidence">Evidence</button>
+  <button class="tab" data-view="report">Session report</button>
+</nav>
+
+<main>
+<!-- ============ LIVE ============ -->
+<section class="view" id="view-live">
+  <div class="grid">
+    <div class="panel">
+      <h2>Live camera feed</h2>
+      <img id="feed" src="/video" alt="Camera feed">
+      <div id="calib" class="notice"></div>
+      <div id="camErr" class="notice error"></div>
+      <div class="controls">
+        <button class="red" id="btnStop">Stop</button>
+        <button class="grey" id="btnCal">Recalibrate</button>
+        {% if role == 'admin' %}<button class="red" id="btnDelete">Delete session</button>{% endif %}
+      </div>
+      <small>Alerts appear after a condition lasts 2 seconds. Flags are for human review, not proof of misconduct.
+      Tab switches, window focus loss and leaving fullscreen are detected on the student's exam page.</small>
+    </div>
+    <div>
+      <div class="panel"><h2>Active alerts</h2><div id="active" class="muted">No active alerts</div></div>
+      <div class="panel"><h2>Latest events</h2><div id="feedList" class="muted">No events yet</div></div>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <small id="pipe" class="muted"></small>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section class="view" id="view-history" hidden>
+  <div class="panel">
+    <h2>Event history</h2>
+    <div class="filters">
+      <select id="fType"><option value="">All types</option></select>
+      <select id="fStatus"><option value="">All statuses</option><option>CONFIRMED</option><option>UNCERTAIN</option></select>
+      <button class="grey" id="btnCsv">Export CSV</button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Event</th><th>Source</th><th>Duration</th><th>Confidence</th><th>Status</th><th>Count</th><th>Evidence</th><th>Kafka p:offset</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section class="view" id="view-evidence" hidden>
+  <div class="panel"><h2>Evidence snapshots</h2><div id="evGrid" class="evgrid"></div></div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section class="view" id="view-report" hidden>
+  <div class="panel"><h2>Session report</h2><div id="reportBox" class="muted">Select a session.</div></div>
+</section>
+</main>
+
+<!-- browser_events.js is NOT loaded here on purpose: the proctor switching tabs must not create events -->
+<script src="/static/app.js"></script>
+</body></html>

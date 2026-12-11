@@ -1,0 +1,19 @@
+# Starts Kafka and MySQL.  Run:  docker compose up -d
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: examguard-kafka
+    ports:
+      - "9092:9092"
+  mysql:
+    image: mysql:8.0
+    container_name: examguard-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: examguard123
+      MYSQL_DATABASE: examguard
+    ports:
+      - "3307:3306"          # 3307 on your PC, so it does not clash with a local MySQL
+    volumes:
+      - examguard_mysql:/var/lib/mysql
+volumes:
+  examguard_mysql:

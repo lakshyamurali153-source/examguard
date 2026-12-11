@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamGuard | Exam</title>
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<header>
+  <div><h1>Sample Exam</h1><small>Candidate: {{ user }}</small></div>
+  <a href="/logout">Logout</a>
+</header>
+
+<main>
+  <!-- BEFORE the exam: the student must click Begin (browsers only allow fullscreen after a click) -->
+  <section class="panel" id="intro">
+    <h2>Before you begin</h2>
+    <p>Your camera and browser activity are monitored. Stay in this window, face the screen and keep to
+       one person in view. Flags are reviewed by a human; they are not proof of misconduct.</p>
+    <p class="notice">When you start, look straight at the screen for 3 seconds (calibration).</p>
+    <button class="green" id="btnBegin">Begin exam</button>
+    <div id="msg" class="notice error"></div>
+  </section>
+
+  <!-- DURING the exam: camera preview + questions only. No monitoring controls. -->
+  <section id="paper" hidden>
+    <div class="grid">
+      <div class="panel">
+        <h2>Questions</h2>
+        <div class="q"><b>1.</b> Which HTTP method is normally used to create a new resource?
+          <label><input type="radio" name="q1"> GET</label>
+          <label><input type="radio" name="q1"> POST</label>
+          <label><input type="radio" name="q1"> DELETE</label></div>
+        <div class="q"><b>2.</b> What does a message broker such as Kafka do?
+          <label><input type="radio" name="q2"> Draws web pages</label>
+          <label><input type="radio" name="q2"> Passes messages between programs</label>
+          <label><input type="radio" name="q2"> Compresses images</label></div>
+        <div class="q"><b>3.</b> Which SQL keyword removes duplicate rows from a result?
+          <label><input type="radio" name="q3"> DISTINCT</label>
+          <label><input type="radio" name="q3"> UNIQUEROW</label>
+          <label><input type="radio" name="q3"> LIMIT</label></div>
+        <button class="green" id="btnSubmit">Submit exam</button>
+      </div>
+      <div class="panel">
+        <h2>Camera preview</h2>
+        <img id="feed" src="/video" alt="Camera preview">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="done" hidden>
+    <h2>Exam submitted</h2>
+    <p>Thank you. You can close this window.</p>
+  </section>
+</main>
+
+<!-- browser_events.js MUST load first: it defines enterFullscreen() and window.examActive -->
+<script src="/static/browser_events.js"></script>
+<script src="/static/student.js"></script>
+</body></html>

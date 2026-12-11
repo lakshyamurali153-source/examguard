@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamGuard | Login</title>
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<main class="loginbox">
+  <div class="panel">
+    <h1>ExamGuard</h1>
+    <small>Sign in to continue</small>
+    <form method="post" class="loginform">
+      <label>Username<input name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="green" type="submit">Login</button>
+    </form>
+    {% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+  </div>
+</main>
+</body></html>

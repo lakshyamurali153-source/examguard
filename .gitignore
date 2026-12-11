@@ -1,0 +1,7 @@
+# evidence images contain faces: never push them
+evidence/*
+!evidence/.gitkeep
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
